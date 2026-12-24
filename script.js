@@ -97,40 +97,21 @@ function setupEnvelope() {
 }
 
 const memories = [
-  ["يناير", "01"],
-  ["فبراير", "02"],
-  ["مارس", "03"],
-  ["أبريل", "04"],
-  ["مايو", "05"],
-  ["يونيو", "06"],
-  ["يوليو", "07"],
-  ["أغسطس", "08"],
-  ["سبتمبر", "09"],
-  ["أكتوبر", "10"],
-  ["نوفمبر", "11"],
-  ["ديسمبر", "12"]
+  { type: "image", src: "assets/memory-01.webp", alt: "ذكرى جميلة" },
+  { type: "image", src: "assets/memory-02.png", alt: "ذكرى جميلة" },
+  { type: "video", src: "assets/memory-video.mp4", alt: "لحظة جميلة" }
 ];
 
 function createMemoryCards() {
   const grid = document.getElementById("memory-grid");
-  memories.forEach(([month, number], index) => {
+  memories.forEach(({ type, src, alt }, index) => {
     const card = document.createElement("article");
     card.className = "memory-card";
     card.style.setProperty("--delay", `${index * 55}ms`);
-    let media = '<span aria-hidden="true">✦</span>';
-    if (index === 0) {
-      media = '<img src="assets/memory-01.webp" alt="ذكرى شهر يناير">';
-    } else if (index === 1) {
-      media = '<img src="assets/memory-02.png" alt="ذكرى شهر فبراير">';
-    } else if (index === 2) {
-      media = '<video src="assets/memory-video.mp4" muted autoplay loop playsinline aria-label="ذكرى شهر مارس"></video>';
-    }
-    card.innerHTML = `
-      <div class="memory-photo" style="--placeholder: linear-gradient(135deg, #4f1026, #c79565)">
-        ${media}
-      </div>
-      <h3>${month}</h3>
-    `;
+    const media = type === "video"
+      ? `<video src="${src}" muted autoplay loop playsinline aria-label="${alt}"></video>`
+      : `<img src="${src}" alt="${alt}">`;
+    card.innerHTML = `<div class="memory-photo">${media}</div>`;
     grid.appendChild(card);
   });
 }
