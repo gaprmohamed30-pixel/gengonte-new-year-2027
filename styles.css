@@ -353,6 +353,12 @@ body {
 }
 
 .memory-photo img { width: 100%; height: 100%; object-fit: cover; }
+.memory-photo video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #16040d;
+}
 .memory-photo span { color: rgba(255,255,255,.78); font-size: 2.4rem; text-shadow: 0 2px 12px rgba(0,0,0,.35); }
 .memory-card h3 { margin: 12px 0 0; font-size: 1.05rem; }
 

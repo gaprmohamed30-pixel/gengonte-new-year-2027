@@ -117,10 +117,17 @@ function createMemoryCards() {
     const card = document.createElement("article");
     card.className = "memory-card";
     card.style.setProperty("--delay", `${index * 55}ms`);
+    let media = '<span aria-hidden="true">✦</span>';
+    if (index === 0) {
+      media = '<img src="assets/memory-01.webp" alt="ذكرى شهر يناير">';
+    } else if (index === 1) {
+      media = '<img src="assets/memory-02.png" alt="ذكرى شهر فبراير">';
+    } else if (index === 2) {
+      media = '<video src="assets/memory-video.mp4" muted autoplay loop playsinline aria-label="ذكرى شهر مارس"></video>';
+    }
     card.innerHTML = `
       <div class="memory-photo" style="--placeholder: linear-gradient(135deg, #4f1026, #c79565)">
-        <img src="" alt="ذكرى شهر ${month}" data-month="${number}" hidden>
-        <span aria-hidden="true">✦</span>
+        ${media}
       </div>
       <h3>${month}</h3>
     `;
